@@ -1,0 +1,45 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: search-service # 服务名称
+  datasource:
+    url: jdbc:mysql://${JX_DB_HOST:192.168.150.101}:3306/jx_search?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${JX_DB_USER:root}
+    password: ${JX_DB_PASSWORD:123}
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:192.168.150.101:8848} # nacos地址
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      update-strategy: not_null
+feign:
+  client:
+    config:
+      default:
+        connect-timeout: 3000
+        read-timeout: 10000
+logging:
+  level:
+    com.jx: debug
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
+knife4j:
+  enable: true
+  openapi:
+    title: 搜索服务
+    description: "综合搜索、联想词、热搜榜、搜索历史、索引同步"
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.jx.search.controller

@@ -1,0 +1,179 @@
+/* =====================================================
+   行迹 JX · 设计系统（携程风格 OTA）
+   品牌蓝 #1A66FF · 价格橙 #FF6600 · 灰底 #F5F6F7
+   ===================================================== */
+
+:root {
+  /* 品牌色 */
+  --jx-primary: #1a66ff;
+  --jx-primary-hover: #4d8bff;
+  --jx-primary-active: #1552cc;
+  --jx-price: #ff6600;
+  --jx-price-hover: #ff8533;
+  --jx-bg: #f5f6f7;
+  --jx-card: #ffffff;
+  --jx-text: #222222;
+  --jx-text-sub: #666666;
+  --jx-text-muted: #999999;
+  --jx-border: #e5e6eb;
+  --jx-radius: 8px;
+  --jx-radius-sm: 6px;
+  --jx-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --jx-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.1);
+
+  /* Element Plus 主题覆盖 */
+  --el-color-primary: #1a66ff;
+  --el-color-primary-light-3: #4d8bff;
+  --el-color-primary-light-5: #80aaff;
+  --el-color-primary-light-7: #b3ccff;
+  --el-color-primary-light-8: #cce0ff;
+  --el-color-primary-light-9: #e5f0ff;
+  --el-color-primary-dark-2: #1552cc;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--jx-text);
+  background: var(--jx-bg);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 通用工具类 ---------- */
+.jx-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.jx-card {
+  background: var(--jx-card);
+  border-radius: var(--jx-radius);
+  box-shadow: var(--jx-shadow);
+}
+
+.jx-price {
+  color: var(--jx-price);
+  font-weight: 700;
+}
+
+.jx-price .unit {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jx-price .from {
+  color: var(--jx-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.jx-btn-orange {
+  background: var(--jx-price);
+  border-color: var(--jx-price);
+  color: #fff;
+  border-radius: var(--jx-radius-sm);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.jx-btn-orange:hover,
+.jx-btn-orange:focus {
+  background: var(--jx-price-hover);
+  border-color: var(--jx-price-hover);
+  color: #fff;
+}
+
+/* 图片占位（假CDN图片加载失败时的优雅兜底） */
+.jx-img {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f1ff 0%, #f0f8ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(26, 102, 255, 0.35);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.jx-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jx-img.hidden {
+  display: none;
+}
+
+/* 页面标题条 */
+.jx-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jx-page-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 标签 */
+.jx-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  border: 1px solid var(--jx-primary);
+  color: var(--jx-primary);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.jx-tag-orange {
+  border-color: var(--jx-price);
+  color: var(--jx-price);
+}
+
+/* 评分 */
+.jx-score {
+  color: var(--jx-price);
+  font-weight: 700;
+}
+
+/* 空态 */
+.jx-empty {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--jx-text-muted);
+}
+
+/* 分页容器 */
+.jx-pager {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}

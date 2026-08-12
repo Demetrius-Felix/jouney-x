@@ -1,0 +1,160 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jx-gateway
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:192.168.150.101:8848} # nacos地址
+    httpclient:
+      response-timeout: 300s # AI 智能体生成行程耗时较长，放宽响应超时
+    gateway:
+      routes:
+        # ---------- 认证授权 ----------
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        # ---------- 用户服务 ----------
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+        - id: user-service-admin
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/users/**
+          filters:
+            - StripPrefix=1
+        # ---------- 景点服务 ----------
+        - id: attraction-service
+          uri: lb://attraction-service
+          predicates:
+            - Path=/api/attractions/**
+          filters:
+            - StripPrefix=1
+        - id: attraction-service-admin
+          uri: lb://attraction-service
+          predicates:
+            - Path=/api/admin/attractions/**
+          filters:
+            - StripPrefix=1
+        # ---------- 酒店服务 ----------
+        - id: hotel-service
+          uri: lb://hotel-service
+          predicates:
+            - Path=/api/hotels/**
+          filters:
+            - StripPrefix=1
+        - id: hotel-service-admin
+          uri: lb://hotel-service
+          predicates:
+            - Path=/api/admin/hotels/**
+          filters:
+            - StripPrefix=1
+        # ---------- 交通服务 ----------
+        - id: transport-service
+          uri: lb://transport-service
+          predicates:
+            - Path=/api/transports/**
+          filters:
+            - StripPrefix=1
+        - id: transport-service-admin
+          uri: lb://transport-service
+          predicates:
+            - Path=/api/admin/transports/**
+          filters:
+            - StripPrefix=1
+        # ---------- 行程服务 ----------
+        - id: itinerary-service
+          uri: lb://itinerary-service
+          predicates:
+            - Path=/api/itineraries/**
+          filters:
+            - StripPrefix=1
+        # ---------- 订单服务 ----------
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - StripPrefix=1
+        - id: order-service-admin
+          uri: lb://order-service
+          predicates:
+            - Path=/api/admin/orders/**
+          filters:
+            - StripPrefix=1
+        # ---------- 收藏评价服务 ----------
+        - id: review-service
+          uri: lb://review-service
+          predicates:
+            - Path=/api/favorites/**,/api/reviews/**
+          filters:
+            - StripPrefix=1
+        - id: review-service-admin
+          uri: lb://review-service
+          predicates:
+            - Path=/api/admin/reviews/**
+          filters:
+            - StripPrefix=1
+        # ---------- 搜索服务 ----------
+        - id: search-service
+          uri: lb://search-service
+          predicates:
+            - Path=/api/search/**
+          filters:
+            - StripPrefix=1
+        - id: search-service-admin
+          uri: lb://search-service
+          predicates:
+            - Path=/api/admin/search/**
+          filters:
+            - StripPrefix=1
+        # ---------- AI 智能体服务（Python FastAPI） ----------
+        - id: agent-service
+          uri: ${AGENT_SERVICE_URI:http://127.0.0.1:8090}
+          predicates:
+            - Path=/api/agent/**
+          filters:
+            - StripPrefix=1
+      globalcors: # 跨域配置
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+jx:
+  jwt:
+    secret: ${JWT_SECRET:jx-platform-jwt-secret-key-please-change-in-production-2024} # HMAC密钥(>=32字节)
+    token-ttl: 30m
+    refresh-ttl: 7d
+  auth:
+    exclude-paths: # 完全公开（不限请求方法）
+      - /api/auth/login
+      - /api/auth/register
+      - /api/auth/code
+      - /api/auth/refresh
+    browse-paths: # 仅公开 GET 读接口（写操作需登录）
+      - /api/attractions
+      - /api/hotels
+      - /api/transports
+      - /api/reviews
+      - /api/search
+    admin-paths:
+      - /api/admin
+
+logging:
+  level:
+    com.jx: debug
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
