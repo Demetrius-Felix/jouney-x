@@ -43,10 +43,10 @@ onMounted(() => {
     <header class="header">
       <div class="header-inner">
         <div class="brand" @click="router.push('/')">
-          <div class="brand-mark">行</div>
+          <div class="brand-mark">尚</div>
           <div class="brand-text">
-            <span class="brand-name">行迹</span>
-            <span class="brand-en">Journey·X</span>
+            <span class="brand-name">尚途旅行</span>
+            <span class="brand-en">ShangTu Travel</span>
           </div>
         </div>
         <nav class="nav">
@@ -86,7 +86,7 @@ onMounted(() => {
 
     <footer class="footer">
       <div class="footer-inner">
-        <span class="footer-brand">行迹 JX · 智能旅行服务平台</span>
+        <span class="footer-brand">尚途旅行 · 智能旅行服务平台</span>
         <span class="footer-links">门票 · 酒店 · 交通 · 行程规划 · 社区评价</span>
       </div>
     </footer>

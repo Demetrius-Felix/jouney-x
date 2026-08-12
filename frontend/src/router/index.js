@@ -24,7 +24,7 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  document.title = `${to.meta.title || ''} · 行迹JX`
+  document.title = `${to.meta.title || ''} · 尚途旅行`
   const userStore = useUserStore()
   if (to.meta.requiresAuth && !userStore.isLogin) {
     return { path: '/login', query: { redirect: to.fullPath } }

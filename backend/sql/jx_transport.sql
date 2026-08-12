@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 交通库 jx_transport
+-- 尚途旅行 交通库 jx_transport
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_transport DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_transport;

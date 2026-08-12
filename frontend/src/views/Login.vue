@@ -78,7 +78,7 @@ const doSendCode = async () => {
   <div class="login-page">
     <el-card class="login-card">
       <div class="login-title">
-        <div class="logo">行迹 JX</div>
+        <div class="logo">尚途旅行</div>
         <div class="slogan">智能旅行服务平台</div>
       </div>
       <el-tabs v-model="activeTab" stretch>

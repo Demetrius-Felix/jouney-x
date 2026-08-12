@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 认证授权库 jx_auth
+-- 尚途旅行 认证授权库 jx_auth
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_auth DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_auth;

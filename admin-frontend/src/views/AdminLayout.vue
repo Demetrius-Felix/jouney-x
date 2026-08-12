@@ -42,7 +42,7 @@ onMounted(() => {
     <el-aside :width="collapsed ? '64px' : '220px'" class="aside">
       <div class="brand" :class="{ collapsed }">
         <el-icon class="brand-icon"><Compass /></el-icon>
-        <span v-if="!collapsed" class="brand-text">行迹·管理后台</span>
+        <span v-if="!collapsed" class="brand-text">尚途·管理后台</span>
       </div>
       <el-menu
         :default-active="activeIndex"

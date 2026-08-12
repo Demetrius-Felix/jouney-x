@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 用户库 jx_user
+-- 尚途旅行 用户库 jx_user
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_user DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_user;

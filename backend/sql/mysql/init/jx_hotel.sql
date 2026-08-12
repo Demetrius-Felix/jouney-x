@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 酒店库 jx_hotel
+-- 尚途旅行 酒店库 jx_hotel
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_hotel DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_hotel;

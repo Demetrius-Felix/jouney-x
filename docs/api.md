@@ -1,4 +1,4 @@
-# 行迹（JX）智能旅行服务平台 · 接口文档
+# 尚途旅行 · 接口文档
 
 > 版本：v1.0.0　|　适用后端：Spring Boot 3 + Spring Cloud Alibaba 微服务架构 + Python AI 智能体服务（agent-service，端口 8090）
 > 在线调试：`http://localhost:8080/doc.html`（knife4j 聚合文档，各服务另有独立文档端口 8081~8089；AI 智能体接口见 7.5）

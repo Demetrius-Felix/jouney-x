@@ -13,7 +13,7 @@ from api.schemas import PlanData, PlanRequest, PlanResponse
 from graph.graph import travel_graph
 
 app = FastAPI(
-    title="行迹 AI 智能体服务（agent-service）",
+    title="尚途旅行 AI 智能体服务（agent-service）",
     description="基于 LangGraph 的 AI 旅行规划工作流：需求提取 → 并行检索（RAG/POI/天气/交通/配图）→ 规划 → 优化 → 审核 → 成稿",
     version="1.1.0",
 )

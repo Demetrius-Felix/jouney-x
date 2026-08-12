@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 搜索库 jx_search
+-- 尚途旅行 搜索库 jx_search
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_search DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_search;

@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 收藏评价库 jx_review
+-- 尚途旅行 收藏评价库 jx_review
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_review DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_review;

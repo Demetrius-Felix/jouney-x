@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 行程库 jx_itinerary
+-- 尚途旅行 行程库 jx_itinerary
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_itinerary DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_itinerary;

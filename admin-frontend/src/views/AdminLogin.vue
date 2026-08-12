@@ -41,7 +41,7 @@ onMounted(() => {
 <template>
   <div class="admin-login">
     <div class="brand">
-      <div class="logo">行迹 JX</div>
+      <div class="logo">尚途旅行</div>
       <div class="sub">管理后台 · Admin Console</div>
     </div>
     <el-card class="card" shadow="always">
@@ -59,7 +59,7 @@ onMounted(() => {
       </el-form>
       <div class="tip">默认管理员：admin / admin123</div>
     </el-card>
-    <div class="footer">© 行迹 JX · 内部管理端，仅供授权人员使用</div>
+    <div class="footer">© 尚途旅行 · 内部管理端，仅供授权人员使用</div>
   </div>
 </template>
 

@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 订单库 jx_order
+-- 尚途旅行 订单库 jx_order
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_order DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_order;

@@ -1,5 +1,5 @@
 -- =====================================================
--- 行迹(JX) 景点库 jx_attraction
+-- 尚途旅行 景点库 jx_attraction
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS jx_attraction DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE jx_attraction;
